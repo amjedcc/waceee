@@ -1,0 +1,154 @@
+# Wace config file via .yml
+# Version 1.1.1
+# You can use ${} to pass an enviroment varible from .env file
+# Eg:
+# something: ${DATA}
+
+bot:
+  # You can add more than 1 token to clone the bot 
+  # Note that performance will be dreaded and you can't set each config for each cloned bot
+  # Config data of each bot will be the same
+  TOKEN: ["BOT_TOKEN"]
+  EMBED_COLOR: "#393a41"
+  OWNER_ID: "YOUR_USER_ID"
+  ADMIN: ["YOUR_TRUSTED_ADMIN"]
+  # You can set it to en, fr, de, hi, ko, ru, es and tu. More will come soon.
+  LANGUAGE: "en"
+  DEBUG_MODE: false
+
+player:
+  # Your Last.fm API key and Shared Secret, get them from https://www.last.fm/api/account/create
+  # If you don't have or don't want, you can disable it
+  LASTFM:
+    # Your Last.fm API key and Shared Secret, get them from https://www.last.fm/api/account/create
+    # If you don't have or don't want, you can disable it
+    enable: false
+    api_key: ""
+    shared_secret: ""
+    callback_url: "http://localhost:3001/api/lastfm/callback"
+
+
+  SPOTIFY:
+    # Your Spotify ID and Secret, you can get it from here: https://developer.spotify.com
+    # If you don't have or don't want, you can disable it
+    enable: false
+    id: ""
+    secret: ""
+
+  GENIUS:
+    # Your Genius API key, get it from https://genius.com/developers
+    enable: false
+    api_key: ""
+
+  # Default search suggestion for auto complete, leave it empty will use default
+  AUTOCOMPLETE_SEARCH: ["yorushika", "yoasobi", "tuyu", "hinkik"]
+
+  # Enable this if you want to use realtime duation in nowplaying command
+  NP_REALTIME: false
+
+  # The number of leave time you want
+  LEAVE_TIMEOUT: 60000
+
+  # Must not over 1000 or bot crash
+  DEFAULT_VOLUME: 100
+
+  # Basically just uses Soundcloud instead of Youtube.
+  AVOID_SUSPEND: true
+
+  # The number of tracks you want to limit
+  LIMIT_TRACK: 50
+
+  # The number of playlist you want to limit
+  LIMIT_PLAYLIST: 20
+
+  # You can add more Lavalink servers!
+  NODES:
+    - host: "IP"
+      port: 2333 # Your host port here
+      name: "Name" #only a-z A-Z 0-9 and _
+      auth: "Password"
+      secure: false
+      # Wacelink supports lavalink v3, lavalink v4 and nodelink v2 as a driver.
+      # If you put the wrong driver identifier here or if you keep it blank,
+      # it will fallback to lavalink v4 driver by default.
+      # Driver identifiers and support range:
+      # | Type     | Support versions | Driver Name       |
+      # | -------- | ---------------- | ----------------- |
+      # | Lavalink | v4.0.0 - v4.x.x  | lavalink/v4/koinu |
+      # | Lavalink | v3.0.0 - v3.7.x  | lavalink/v3/koto  |
+      # | Nodelink | v2.0.0 - v2.x.x  | lavalink/v3/koto  |
+      driver: "lavalink@4"
+
+utilities:
+  # Enable debug tools for execute code from bot
+  # use dokdo package, owner only, no prefix changes
+  # You have to enable message_content to use
+  # use: sudo rdc help, for more command
+  DEBUG_TOOLS: true
+  # Log register premium activities
+  PREMIUM_LOG_CHANNEL: ""
+  # Log all the guild that bot joined or leaved
+  GUILD_LOG_CHANNEL: ""
+  # Log all unhandled, error, warnings on discord
+  LOG_CHANNEL: ""
+  # The timeout for deleting msg
+  DELETE_MSG_TIMEOUT: 3000
+  # Auto resume when bot restarted suddenly
+  AUTO_RESUME: false
+  # Set your dashboard controller URL here, leave blank to disable link
+  DASHBOARD_URL: "https://localhost:3001"
+
+  # Database services config
+  DATABASE:
+    # Note: If you enter an invalid driver, bot will use json driver as default
+    driver: "json" # mongodb, mysql, json, postgres
+    # Config depends on driver, you can see sample config at src/database/driver
+    config: { path: "./wace.database.json" }
+    # Cache cleaning for reduce memory
+    # This feature have the same API with this link below
+    # https://github.com/node-cron/node-cron?tab=readme-ov-file#allowed-fields
+    # You can disable caching by using DISABLE string
+    cacheCleanSchedule: "0 */30 * * * *"
+
+  # Msg content for bot using prefix command and setup
+  MESSAGE_CONTENT:
+    enable: true
+    # Whenever you want to use prefix command or not
+    commands:
+      enable: false
+      prefix: "w!" # The prefix you want
+
+  # Fix the Lavalink server when the current is down
+  AUTOFIX_LAVALINK:
+    enable: false
+    retryCount: 10
+    retryTimeout: 3000
+
+  # WS/REST server for using web player
+  WEB_SERVER:
+    enable: true
+    host: "0.0.0.0"
+    port: 3001
+    whitelist: [] # Example: ["lavalink.dev"]
+    auth: "youshallnotpass"
+
+# You can custom your emoji here!
+emojis:
+  PLAYER:
+    play: "<:pjad_play:1161595194630754334>"
+    pause: "<:pjad_pause:1161595191573094453>"
+    loop: "<:pjad_loop:1161595185357135892>"
+    shuffle: "<:pjad_shuffle:1161596851020115968>"
+    stop: "<:pjad_stop:1161595204302798909>"
+    skip: "<:pjad_skip:1161595199617781822>"
+    previous: "<:pjad_previous:1161595200985104467>"
+    voldown: "<:pjad_voldown:1161595205993107487>"
+    volup: "<:pjad_volup:1161595209289830450>"
+    queue: "<:pjad_queue:1161595196425912331>"
+    delete: "<:pjad_delete:1161595181418692658>"
+  GLOBAL:
+    arrow_next: "<:pjad_arrow_next:1161595178210041919>"
+    arrow_previous: "<:pjad_arrow_back:1161595176737832970>"
+
+PATREON_IMAGE:
+  - "https://media.discordapp.net/attachments/890634398981042246/1251990013193879562/54.png?ex=6670960f&is=666f448f&hm=d11ef9f858c1a2030ccdfe58aaa6fcd4a80725f6d250a67adb7aca38b88628de&=&format=webp&quality=lossless&width=687&height=223"
